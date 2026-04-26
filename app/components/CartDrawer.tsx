@@ -4,6 +4,14 @@ import { useCart } from "../context/CartContext"
 import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
 
+// ✅ Define proper type
+type CartItem = {
+  name: string
+  price: number
+  qty: number
+  image: string
+}
+
 export default function CartDrawer() {
   const {
     cart = [],
@@ -14,8 +22,8 @@ export default function CartDrawer() {
     removeItem,
   } = useCart()
 
-  // ✅ FIXED (no TypeScript errors)
-  const total = cart.reduce((sum, item) => {
+  // ✅ FIXED (TypeScript safe)
+  const total = cart.reduce((sum: number, item: CartItem) => {
     return sum + item.price * item.qty
   }, 0)
 
@@ -66,7 +74,7 @@ export default function CartDrawer() {
                   </button>
                 </div>
               ) : (
-                cart.map((item, i) => (
+                cart.map((item: CartItem, i: number) => (
                   <motion.div
                     key={i}
                     initial={{ opacity: 0, y: 10 }}
