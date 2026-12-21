@@ -29,19 +29,27 @@ export default function CartPage() {
     cart.length > 0
 
   const message = encodeURIComponent(
-    `🛒 *New Order - KJ Foods*\n\n` +
+   
+  const message = encodeURIComponent(
+    `🛒 *NEW ORDER - KJ FOODS*\n\n` +
+      `*ORDER SUMMARY*\n` +
       cart
         .map(
           (item: any) =>
             `• ${item.name} x ${item.qty} = ₹${item.price * item.qty}`
         )
         .join("\n") +
-      `\n\n💰 Total: ₹${grandTotal}` +
-      `\n🚚 Shipping: ₹${shipping}` +
-      `\n💳 Payment: ${payment}` +
-      `\n\n👤 Name: ${name}` +
-      `\n📞 Phone: ${phone}` +
-      `\n📍 Address: ${address}`
+      `\n\nSubtotal: ₹${total}` +
+      `\nShipping: ₹${shipping}` +
+      `\n*GRAND TOTAL: ₹${grandTotal}*` +
+      `\n\nPayment Method: ${payment}` +
+      `\n\n*CUSTOMER DETAILS*` +
+      `\nName: ${name}` +
+      `\nPhone: ${phone}` +
+      `\nAddress: ${address}` +
+      `\n\nThank you for ordering from KJ Foods! ❤️`
+  )
+
   )
 
   const upiLink = `upi://pay?pa=anue007-6@oksbi&pn=KJ Foods&am=${grandTotal}&cu=INR`
